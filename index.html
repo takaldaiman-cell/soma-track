@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SomaTrack — Youth Bursary, Scholarship &amp; Skill Opportunity Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container top-inner">
+            <div class="brand">
+                <span class="logo">S</span>
+                <div>
+                    <strong>SomaTrack</strong>
+                    <small>Garissa &amp; National Youth Opportunity Hub</small>
+                </div>
+            </div>
+            <div class="stats-pill">
+                Saved: <strong id="saved-count">0</strong> • Applied: <strong id="applied-count">0</strong>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Never Miss a Bursary, Scholarship, or Tech Training Deadline</h1>
+            <p>Browse verified county bursaries, university scholarships, and digital skill bootcamps—track deadlines and bookmark the ones you plan to apply for.</p>
+        </div>
+    </section>
+
+    <main class="container main-layout">
+        <!-- Left Column: Filter & Opportunities -->
+        <section class="feed-section">
+            <div class="filter-bar">
+                <input type="text" id="search-input" placeholder="Search bursary, scholarship, bootcamp, or organization...">
+                <select id="category-filter">
+                    <option value="All">All Categories</option>
+                    <option value="Bursary">County &amp; CDF Bursary</option>
+                    <option value="Scholarship">University Scholarship</option>
+                    <option value="Tech Bootcamp">Tech &amp; Digital Skills</option>
+                    <option value="Internship">Internship &amp; Attachment</option>
+                </select>
+                <label class="saved-toggle">
+                    <input type="checkbox" id="saved-only"> Saved Only
+                </label>
+            </div>
+
+            <div id="opp-grid" class="opp-grid"></div>
+        </section>
+
+        <!-- Right Column: Post New Opportunity -->
+        <aside class="form-panel">
+            <h2>Share an Opportunity</h2>
+            <p class="muted">Know an open bursary or youth training? Post it for students.</p>
+
+            <form id="opp-form" class="form-stack">
+                <div>
+                    <label>Opportunity Title</label>
+                    <input type="text" id="f-title" placeholder="e.g., Garissa Township NG-CDF Bursary" required>
+                </div>
+                <div>
+                    <label>Organization / Sponsor</label>
+                    <input type="text" id="f-org" placeholder="e.g., Ministry of Education" required>
+                </div>
+                <div class="split">
+                    <div>
+                        <label>Category</label>
+                        <select id="f-cat">
+                            <option value="Bursary">Bursary</option>
+                            <option value="Scholarship">Scholarship</option>
+                            <option value="Tech Bootcamp">Tech Bootcamp</option>
+                            <option value="Internship">Internship</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Deadline Date</label>
+                        <input type="date" id="f-date" required>
+                    </div>
+                </div>
+                <div>
+                    <label>Eligibility &amp; Key Requirements</label>
+                    <input type="text" id="f-req" placeholder="e.g., National ID, Admission Letter, Ward Chief Stamp" required>
+                </div>
+                <div>
+                    <label>Application Link or Office Location</label>
+                    <input type="text" id="f-link" placeholder="e.g., https://example.go.ke or Sub-County Office" required>
+                </div>
+                <button type="submit" class="btn-primary">Publish Opportunity</button>
+            </form>
+            <p id="form-msg" class="feedback"></p>
+        </aside>
+    </main>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SomaTrack — Youth Bursary, Scholarship &amp; Skill Opportunity Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container top-inner">
+            <div class="brand">
+                <span class="logo">S</span>
+                <div>
+                    <strong>SomaTrack</strong>
+                    <small>Garissa &amp; National Youth Opportunity Hub</small>
+                </div>
+            </div>
+            <div class="stats-pill">
+                Saved: <strong id="saved-count">0</strong> • Applied: <strong id="applied-count">0</strong>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Never Miss a Bursary, Scholarship, or Tech Training Deadline</h1>
+            <p>Browse verified county bursaries, university scholarships, and digital skill bootcamps—track deadlines and bookmark the ones you plan to apply for.</p>
+        </div>
+    </section>
+
+    <main class="container main-layout">
+        <!-- Left Column: Filter & Opportunities -->
+        <section class="feed-section">
+            <div class="filter-bar">
+                <input type="text" id="search-input" placeholder="Search bursary, scholarship, bootcamp, or organization...">
+                <select id="category-filter">
+                    <option value="All">All Categories</option>
+                    <option value="Bursary">County &amp; CDF Bursary</option>
+                    <option value="Scholarship">University Scholarship</option>
+                    <option value="Tech Bootcamp">Tech &amp; Digital Skills</option>
+                    <option value="Internship">Internship &amp; Attachment</option>
+                </select>
+                <label class="saved-toggle">
+                    <input type="checkbox" id="saved-only"> Saved Only
+                </label>
+            </div>
+
+            <div id="opp-grid" class="opp-grid"></div>
+        </section>
+
+        <!-- Right Column: Post New Opportunity -->
+        <aside class="form-panel">
+            <h2>Share an Opportunity</h2>
+            <p class="muted">Know an open bursary or youth training? Post it for students.</p>
+
+            <form id="opp-form" class="form-stack">
+                <div>
+                    <label>Opportunity Title</label>
+                    <input type="text" id="f-title" placeholder="e.g., Garissa Township NG-CDF Bursary" required>
+                </div>
+                <div>
+                    <label>Organization / Sponsor</label>
+                    <input type="text" id="f-org" placeholder="e.g., Ministry of Education" required>
+                </div>
+                <div class="split">
+                    <div>
+                        <label>Category</label>
+                        <select id="f-cat">
+                            <option value="Bursary">Bursary</option>
+                            <option value="Scholarship">Scholarship</option>
+                            <option value="Tech Bootcamp">Tech Bootcamp</option>
+                            <option value="Internship">Internship</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Deadline Date</label>
+                        <input type="date" id="f-date" required>
+                    </div>
+                </div>
+                <div>
+                    <label>Eligibility &amp; Key Requirements</label>
+                    <input type="text" id="f-req" placeholder="e.g., National ID, Admission Letter, Ward Chief Stamp" required>
+                </div>
+                <div>
+                    <label>Application Link or Office Location</label>
+                    <input type="text" id="f-link" placeholder="e.g., https://example.go.ke or Sub-County Office" required>
+                </div>
+                <button type="submit" class="btn-primary">Publish Opportunity</button>
+            </form><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SomaTrack — Youth Bursary, Scholarship &amp; Skill Opportunity Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container top-inner">
+            <div class="brand">
+                <span class="logo">S</span>
+                <div>
+                    <strong>SomaTrack</strong>
+                    <small>Garissa &amp; National Youth Opportunity Hub</small>
+                </div>
+            </div>
+            <div class="stats-pill">
+                Saved: <strong id="saved-count">0</strong> • Applied: <strong id="applied-count">0</strong>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Never Miss a Bursary, Scholarship, or Tech Training Deadline</h1>
+            <p>Browse verified county bursaries, university scholarships, and digital skill bootcamps—track deadlines and bookmark the ones you plan to apply for.</p>
+        </div>
+    </section>
+
+    <main class="container main-layout">
+        <!-- Left Column: Filter & Opportunities -->
+        <section class="feed-section">
+            <div class="filter-bar">
+                <input type="text" id="search-input" placeholder="Search bursary, scholarship, bootcamp, or organization...">
+                <select id="category-filter">
+                    <option value="All">All Categories</option>
+                    <option value="Bursary">County &amp; CDF Bursary</option>
+                    <option value="Scholarship">University Scholarship</option>
+                    <option value="Tech Bootcamp">Tech &amp; Digital Skills</option>
+                    <option value="Internship">Internship &amp; Attachment</option>
+                </select>
+                <label class="saved-toggle">
+                    <input type="checkbox" id="saved-only"> Saved Only
+                </label>
+            </div>
+
+            <div id="opp-grid" class="opp-grid"></div>
+        </section>
+
+        <!-- Right Column: Post New Opportunity -->
+        <aside class="form-panel">
+            <h2>Share an Opportunity</h2>
+            <p class="muted">Know an open bursary or youth training? Post it for students.</p>
+
+            <form id="opp-form" class="form-stack">
+                <div>
+                    <label>Opportunity Title</label>
+                    <input type="text" id="f-title" placeholder="e.g., Garissa Township NG-CDF Bursary" required>
+                </div>
+                <div>
+                    <label>Organization / Sponsor</label>
+                    <input type="text" id="f-org" placeholder="e.g., Ministry of Education" required>
+                </div>
+                <div class="split">
+                    <div>
+                        <label>Category</label>
+                        <select id="f-cat">
+                            <option value="Bursary">Bursary</option>
+                            <option value="Scholarship">Scholarship</option>
+                            <option value="Tech Bootcamp">Tech Bootcamp</option>
+                            <option value="Internship">Internship</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Deadline Date</label>
+                        <input type="date" id="f-date" required>
+                    </div>
+                </div>
+                <div>
+                    <label>Eligibility &amp; Key Requirements</label>
+                    <input type="text" id="f-req" placeholder="e.g., National ID, Admission Letter, Ward Chief Stamp" required>
+                </div>
+                <div>
+                    <label>Application Link or Office Location</label>
+                    <input type="text" id="f-link" placeholder="e.g., https://example.go.ke or Sub-County Office" required>
+                </div>
+                <button type="submit" class="btn-primary">Publish Opportunity</button>
+            </form>
+            <p id="form-msg" class="feedback"></p>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+            <p id="form-msg" class="feedback"></p>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    <script src="script.js"></script>
+</body>
+</html>
