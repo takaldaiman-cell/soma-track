@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,14 +10,25 @@
     <header class="topbar">
         <div class="container top-inner">
             <div class="brand">
-                <span class="logo">S</span>
+                <span class="logo" aria-hidden="true">S</span>
                 <div>
                     <strong>SomaTrack</strong>
                     <small>Garissa &amp; National Youth Opportunity Hub</small>
                 </div>
             </div>
-            <div class="stats-pill">
-                Saved: <strong id="saved-count">0</strong> • Applied: <strong id="applied-count">0</strong>
+            <div class="header-actions">
+                <div class="stats-pill" aria-live="polite">
+                    Saved: <strong id="saved-count">0</strong> • Submitted: <strong id="applied-count">0</strong>
+                </div>
+                <button type="button" id="theme-toggle" class="btn-ghost" title="Toggle Dark/Light Theme" aria-label="Toggle Dark/Light Theme">
+                    🌙 Dark
+                </button>
+                <button type="button" id="backup-btn" class="btn-ghost" title="Export or Import your tracked data">
+                    ⇅ Backup
+                </button>
+                <button type="button" id="reset-demo" class="btn-ghost" title="Restore default sample opportunities">
+                    Reset Demo
+                </button>
             </div>
         </div>
     </header>
@@ -25,47 +36,104 @@
     <section class="hero">
         <div class="container">
             <h1>Never Miss a Bursary, Scholarship, or Tech Training Deadline</h1>
-            <p>Browse verified county bursaries, university scholarships, and digital skill bootcamps—track deadlines and bookmark the ones you plan to apply for.</p>
+            <p>Browse verified county bursaries, university scholarships, and digital skill bootcamps—track deadlines, prepare document checklists, and manage your application pipeline.</p>
+            
+            <div class="kpi-strip" aria-label="Opportunity Metrics">
+                <div class="kpi-card">
+                    <span class="kpi-label">Total Open</span>
+                    <strong class="kpi-val" id="kpi-open">0</strong>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Closing Soon (≤5d)</span>
+                    <strong class="kpi-val warn" id="kpi-soon">0</strong>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Bookmarked</span>
+                    <strong class="kpi-val" id="kpi-saved">0</strong>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Submitted / Awarded</span>
+                    <strong class="kpi-val ok" id="kpi-submitted">0</strong>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Doc Readiness Avg</span>
+                    <strong class="kpi-val" id="kpi-readiness">0%</strong>
+                </div>
+            </div>
         </div>
     </section>
 
     <main class="container main-layout">
         <!-- Left Column: Filter & Opportunities -->
-        <section class="feed-section">
+        <section class="feed-section" aria-label="Opportunities List">
             <div class="filter-bar">
-                <input type="text" id="search-input" placeholder="Search bursary, scholarship, bootcamp, or organization...">
-                <select id="category-filter">
+                <input
+                    type="text"
+                    id="search-input"
+                    aria-label="Search opportunities"
+                    placeholder="Search bursary, scholarship, bootcamp, or organization..."
+                >
+                <select id="category-filter" aria-label="Filter by category">
                     <option value="All">All Categories</option>
                     <option value="Bursary">County &amp; CDF Bursary</option>
                     <option value="Scholarship">University Scholarship</option>
                     <option value="Tech Bootcamp">Tech &amp; Digital Skills</option>
                     <option value="Internship">Internship &amp; Attachment</option>
                 </select>
-                <label class="saved-toggle">
+                <select id="region-filter" aria-label="Filter by region">
+                    <option value="All">All Regions / Scope</option>
+                    <option value="Garissa County">Garissa County</option>
+                    <option value="National / Online">National / Online</option>
+                </select>
+                <select id="level-filter" aria-label="Filter by education level">
+                    <option value="All">All Education Levels</option>
+                    <option value="Secondary">Secondary</option>
+                    <option value="TVET / Diploma">TVET / Diploma</option>
+                    <option value="University">University</option>
+                    <option value="Youth / Out of School">Youth / Out of School</option>
+                </select>
+                <select id="sort-filter" aria-label="Sort opportunities">
+                    <option value="deadline">Sort: Soonest Deadline</option>
+                    <option value="readiness">Sort: Highest Doc Readiness</option>
+                    <option value="newest">Sort: Newly Added</option>
+                    <option value="alpha">Sort: A – Z</option>
+                </select>
+            </div>
+
+            <div class="quick-toggles">
+                <label class="toggle-chip">
                     <input type="checkbox" id="saved-only"> Saved Only
                 </label>
+                <label class="toggle-chip">
+                    <input type="checkbox" id="applied-only"> Submitted / Awarded
+                </label>
+                <label class="toggle-chip">
+                    <input type="checkbox" id="hide-closed"> Hide Closed
+                </label>
+                <span id="results-count" class="results-meta"></span>
             </div>
 
             <div id="opp-grid" class="opp-grid"></div>
         </section>
 
         <!-- Right Column: Post New Opportunity -->
-        <aside class="form-panel">
-            <h2>Share an Opportunity</h2>
-            <p class="muted">Know an open bursary or youth training? Post it for students.</p>
+        <aside class="form-panel" aria-label="Share an Opportunity">
+            <h2 id="form-heading">Share an Opportunity</h2>
+            <p class="muted" id="form-sub">Know an open bursary or youth training? Post it for students.</p>
 
-            <form id="opp-form" class="form-stack">
+            <form id="opp-form" class="form-stack" novalidate>
+                <input type="hidden" id="f-edit-id" value="">
                 <div>
-                    <label>Opportunity Title</label>
-                    <input type="text" id="f-title" placeholder="e.g., Garissa Township NG-CDF Bursary" required>
+                    <label for="f-title">Opportunity Title *</label>
+                    <input type="text" id="f-title" placeholder="e.g., Garissa Township NG-CDF Bursary" maxlength="100" required>
                 </div>
                 <div>
-                    <label>Organization / Sponsor</label>
-                    <input type="text" id="f-org" placeholder="e.g., Ministry of Education" required>
+                    <label for="f-org">Organization / Sponsor *</label>
+                    <input type="text" id="f-org" placeholder="e.g., Ministry of Education" maxlength="80" required>
                 </div>
                 <div class="split">
                     <div>
-                        <label>Category</label>
+                        <label for="f-cat">Category *</label>
                         <select id="f-cat">
                             <option value="Bursary">Bursary</option>
                             <option value="Scholarship">Scholarship</option>
@@ -74,216 +142,123 @@
                         </select>
                     </div>
                     <div>
-                        <label>Deadline Date</label>
+                        <label for="f-date">Deadline Date *</label>
                         <input type="date" id="f-date" required>
                     </div>
                 </div>
-                <div>
-                    <label>Eligibility &amp; Key Requirements</label>
-                    <input type="text" id="f-req" placeholder="e.g., National ID, Admission Letter, Ward Chief Stamp" required>
+                <div class="split">
+                    <div>
+                        <label for="f-region">Region / Scope *</label>
+                        <select id="f-region">
+                            <option value="Garissa County">Garissa County</option>
+                            <option value="National / Online">National / Online</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="f-level">Education Level *</label>
+                        <select id="f-level">
+                            <option value="University">University</option>
+                            <option value="TVET / Diploma">TVET / Diploma</option>
+                            <option value="Secondary">Secondary</option>
+                            <option value="Youth / Out of School">Youth / Out of School</option>
+                        </select>
+                    </div>
                 </div>
                 <div>
-                    <label>Application Link or Office Location</label>
-                    <input type="text" id="f-link" placeholder="e.g., https://example.go.ke or Sub-County Office" required>
+                    <label for="f-req">Required Documents (comma-separated) *</label>
+                    <textarea id="f-req" rows="2" placeholder="e.g., National ID, Admission Letter, Ward Chief Stamp" maxlength="300" required></textarea>
                 </div>
-                <button type="submit" class="btn-primary">Publish Opportunity</button>
+                <div>
+                    <label for="f-link">Application Link or Office Location *</label>
+                    <input type="text" id="f-link" placeholder="e.g., https://example.go.ke or Sub-County Office" maxlength="150" required>
+                </div>
+                <div class="form-btn-row">
+                    <button type="submit" id="f-submit-btn" class="btn-primary">Publish Opportunity</button>
+                    <button type="button" id="f-cancel-edit" class="btn-ghost hidden">Cancel</button>
+                </div>
             </form>
-            <p id="form-msg" class="feedback"></p>
+            <p id="form-msg" class="feedback" role="status" aria-live="polite"></p>
         </aside>
     </main>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SomaTrack — Youth Bursary, Scholarship &amp; Skill Opportunity Hub</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <header class="topbar">
-        <div class="container top-inner">
-            <div class="brand">
-                <span class="logo">S</span>
+
+    <!-- Checklist & Notes Modal -->
+    <div id="detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-box">
+            <div class="modal-header">
                 <div>
-                    <strong>SomaTrack</strong>
-                    <small>Garissa &amp; National Youth Opportunity Hub</small>
+                    <span id="modal-cat" class="cat-tag"></span>
+                    <h3 id="modal-title">Opportunity Details</h3>
+                    <small id="modal-org" class="muted"></small>
+                </div>
+                <button type="button" id="close-detail-modal" class="btn-ghost" aria-label="Close modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <div class="section-head">
+                        <strong>Document Readiness Checklist</strong>
+                        <span id="modal-readiness-label" class="readiness-pill">0% Ready</span>
+                    </div>
+                    <div class="progress-track">
+                        <div id="modal-progress-bar" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <ul id="modal-checklist" class="checklist-list"></ul>
+                    <div class="add-doc-row">
+                        <input type="text" id="new-doc-input" placeholder="Add another required document (e.g., Birth Certificate)...">
+                        <button type="button" id="add-doc-btn" class="btn-secondary">Add</button>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <label for="modal-stage"><strong>Application Pipeline Stage</strong></label>
+                    <select id="modal-stage">
+                        <option value="Not Started">Not Started</option>
+                        <option value="Preparing Docs">Preparing Docs</option>
+                        <option value="Submitted">Submitted</option>
+                        <option value="Shortlisted / Awarded">Shortlisted / Awarded</option>
+                    </select>
+                </div>
+
+                <div class="modal-section">
+                    <label for="modal-notes"><strong>Personal Notes &amp; Reference Numbers</strong></label>
+                    <textarea id="modal-notes" rows="3" placeholder="Save eCitizen tracking number, chief verification date, or contact person..."></textarea>
                 </div>
             </div>
-            <div class="stats-pill">
-                Saved: <strong id="saved-count">0</strong> • Applied: <strong id="applied-count">0</strong>
+            <div class="modal-footer">
+                <button type="button" id="modal-ics-btn" class="btn-secondary">📅 Download .ics Reminder</button>
+                <button type="button" id="modal-share-btn" class="btn-secondary">📋 Copy WhatsApp Summary</button>
+                <button type="button" id="save-modal-btn" class="btn-primary" style="width:auto; padding:0.55rem 1.2rem;">Done</button>
             </div>
         </div>
-    </header>
+    </div>
 
-    <section class="hero">
+    <!-- Backup & Export Modal -->
+    <div id="backup-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="backup-title">
+        <div class="modal-box" style="max-width: 480px;">
+            <div class="modal-header">
+                <h3 id="backup-title">Export &amp; Backup Tracker Data</h3>
+                <button type="button" id="close-backup-modal" class="btn-ghost" aria-label="Close backup modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <p class="muted" style="margin-bottom:0.8rem;">Download your opportunities, checklists, and application statuses for offline records or transfer to another browser.</p>
+                <div class="backup-actions">
+                    <button type="button" id="export-csv-btn" class="btn-secondary">📊 Export CSV Spreadsheet</button>
+                    <button type="button" id="export-json-btn" class="btn-secondary">💾 Export JSON Backup</button>
+                </div>
+                <hr class="divider">
+                <label for="import-json-file"><strong>Restore from JSON Backup</strong></label>
+                <input type="file" id="import-json-file" accept=".json" style="margin-top:0.4rem;">
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <footer class="site-footer">
         <div class="container">
-            <h1>Never Miss a Bursary, Scholarship, or Tech Training Deadline</h1>
-            <p>Browse verified county bursaries, university scholarships, and digital skill bootcamps—track deadlines and bookmark the ones you plan to apply for.</p>
+            <p>SomaTrack • Built to help Kenyan students &amp; youth discover verified funding and skill opportunities.</p>
         </div>
-    </section>
+    </footer>
 
-    <main class="container main-layout">
-        <!-- Left Column: Filter & Opportunities -->
-        <section class="feed-section">
-            <div class="filter-bar">
-                <input type="text" id="search-input" placeholder="Search bursary, scholarship, bootcamp, or organization...">
-                <select id="category-filter">
-                    <option value="All">All Categories</option>
-                    <option value="Bursary">County &amp; CDF Bursary</option>
-                    <option value="Scholarship">University Scholarship</option>
-                    <option value="Tech Bootcamp">Tech &amp; Digital Skills</option>
-                    <option value="Internship">Internship &amp; Attachment</option>
-                </select>
-                <label class="saved-toggle">
-                    <input type="checkbox" id="saved-only"> Saved Only
-                </label>
-            </div>
-
-            <div id="opp-grid" class="opp-grid"></div>
-        </section>
-
-        <!-- Right Column: Post New Opportunity -->
-        <aside class="form-panel">
-            <h2>Share an Opportunity</h2>
-            <p class="muted">Know an open bursary or youth training? Post it for students.</p>
-
-            <form id="opp-form" class="form-stack">
-                <div>
-                    <label>Opportunity Title</label>
-                    <input type="text" id="f-title" placeholder="e.g., Garissa Township NG-CDF Bursary" required>
-                </div>
-                <div>
-                    <label>Organization / Sponsor</label>
-                    <input type="text" id="f-org" placeholder="e.g., Ministry of Education" required>
-                </div>
-                <div class="split">
-                    <div>
-                        <label>Category</label>
-                        <select id="f-cat">
-                            <option value="Bursary">Bursary</option>
-                            <option value="Scholarship">Scholarship</option>
-                            <option value="Tech Bootcamp">Tech Bootcamp</option>
-                            <option value="Internship">Internship</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label>Deadline Date</label>
-                        <input type="date" id="f-date" required>
-                    </div>
-                </div>
-                <div>
-                    <label>Eligibility &amp; Key Requirements</label>
-                    <input type="text" id="f-req" placeholder="e.g., National ID, Admission Letter, Ward Chief Stamp" required>
-                </div>
-                <div>
-                    <label>Application Link or Office Location</label>
-                    <input type="text" id="f-link" placeholder="e.g., https://example.go.ke or Sub-County Office" required>
-                </div>
-                <button type="submit" class="btn-primary">Publish Opportunity</button>
-            </form><!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SomaTrack — Youth Bursary, Scholarship &amp; Skill Opportunity Hub</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <header class="topbar">
-        <div class="container top-inner">
-            <div class="brand">
-                <span class="logo">S</span>
-                <div>
-                    <strong>SomaTrack</strong>
-                    <small>Garissa &amp; National Youth Opportunity Hub</small>
-                </div>
-            </div>
-            <div class="stats-pill">
-                Saved: <strong id="saved-count">0</strong> • Applied: <strong id="applied-count">0</strong>
-            </div>
-        </div>
-    </header>
-
-    <section class="hero">
-        <div class="container">
-            <h1>Never Miss a Bursary, Scholarship, or Tech Training Deadline</h1>
-            <p>Browse verified county bursaries, university scholarships, and digital skill bootcamps—track deadlines and bookmark the ones you plan to apply for.</p>
-        </div>
-    </section>
-
-    <main class="container main-layout">
-        <!-- Left Column: Filter & Opportunities -->
-        <section class="feed-section">
-            <div class="filter-bar">
-                <input type="text" id="search-input" placeholder="Search bursary, scholarship, bootcamp, or organization...">
-                <select id="category-filter">
-                    <option value="All">All Categories</option>
-                    <option value="Bursary">County &amp; CDF Bursary</option>
-                    <option value="Scholarship">University Scholarship</option>
-                    <option value="Tech Bootcamp">Tech &amp; Digital Skills</option>
-                    <option value="Internship">Internship &amp; Attachment</option>
-                </select>
-                <label class="saved-toggle">
-                    <input type="checkbox" id="saved-only"> Saved Only
-                </label>
-            </div>
-
-            <div id="opp-grid" class="opp-grid"></div>
-        </section>
-
-        <!-- Right Column: Post New Opportunity -->
-        <aside class="form-panel">
-            <h2>Share an Opportunity</h2>
-            <p class="muted">Know an open bursary or youth training? Post it for students.</p>
-
-            <form id="opp-form" class="form-stack">
-                <div>
-                    <label>Opportunity Title</label>
-                    <input type="text" id="f-title" placeholder="e.g., Garissa Township NG-CDF Bursary" required>
-                </div>
-                <div>
-                    <label>Organization / Sponsor</label>
-                    <input type="text" id="f-org" placeholder="e.g., Ministry of Education" required>
-                </div>
-                <div class="split">
-                    <div>
-                        <label>Category</label>
-                        <select id="f-cat">
-                            <option value="Bursary">Bursary</option>
-                            <option value="Scholarship">Scholarship</option>
-                            <option value="Tech Bootcamp">Tech Bootcamp</option>
-                            <option value="Internship">Internship</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label>Deadline Date</label>
-                        <input type="date" id="f-date" required>
-                    </div>
-                </div>
-                <div>
-                    <label>Eligibility &amp; Key Requirements</label>
-                    <input type="text" id="f-req" placeholder="e.g., National ID, Admission Letter, Ward Chief Stamp" required>
-                </div>
-                <div>
-                    <label>Application Link or Office Location</label>
-                    <input type="text" id="f-link" placeholder="e.g., https://example.go.ke or Sub-County Office" required>
-                </div>
-                <button type="submit" class="btn-primary">Publish Opportunity</button>
-            </form>
-            <p id="form-msg" class="feedback"></p>
-        </aside>
-    </main>
-
-    <script src="script.js"></script>
-</body>
-</html>
-            <p id="form-msg" class="feedback"></p>
-        </aside>
-    </main>
-
-    <script src="script.js"></script>
-</body>
-</html>
     <script src="script.js"></script>
 </body>
 </html>
